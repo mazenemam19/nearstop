@@ -7,3 +7,4 @@ next-env.d.ts
 .env*.local
 public/data
 coverage
+/public/maplibre-gl-*.mjs

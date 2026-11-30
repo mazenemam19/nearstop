@@ -125,6 +125,7 @@ export default function MapView(p: MapViewProps) {
     (async () => {
       try {
         const mod = await import('maplibre-gl');
+        mod.setWorkerUrl(`/maplibre-gl-worker.mjs?v=${mod.getVersion()}`);
         const ml: Ml = (mod as unknown as { default?: Ml }).default ?? mod;
         if (cancelled || !box.current) return;
         const dark = latest.current.dark;
