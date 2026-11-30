@@ -1,0 +1,57 @@
+@reference "../../app/globals.css";
+
+.page {
+  @apply absolute inset-0 z-30 flex flex-col bg-paper;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.top {
+  @apply flex items-center justify-between gap-2 px-3 py-2;
+}
+.title {
+  @apply text-xl font-extrabold;
+}
+.close {
+  @apply inline-flex items-center gap-1 rounded-xl bg-ink px-4 font-bold text-paper;
+  min-height: 44px;
+}
+.scroll {
+  @apply min-h-0 flex-1 overflow-y-auto px-3;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+}
+.demo {
+  @apply mb-3 rounded-xl border border-warn-ink/40 bg-warn-bg px-3 py-2 font-bold text-warn-ink;
+}
+.h {
+  @apply mt-5 mb-2 text-sm font-extrabold tracking-wide text-muted uppercase;
+}
+.p {
+  @apply my-2 leading-snug;
+}
+.themes {
+  @apply flex gap-2;
+}
+.theme {
+  @apply flex-1 rounded-xl border border-line bg-surface font-bold;
+  min-height: 44px;
+}
+.theme[aria-pressed='true'] {
+  @apply border-transparent bg-ink text-paper;
+}
+.labels {
+  @apply flex flex-col gap-3;
+}
+.labels li {
+  @apply flex flex-col items-start gap-1;
+}
+.gloss {
+  @apply grid gap-1;
+}
+.gloss div {
+  @apply flex justify-between gap-3 border-b border-line py-2;
+}
+.gloss dt {
+  @apply font-bold;
+}
+.credits {
+  @apply flex flex-col gap-2 text-sm leading-snug text-muted;
+}

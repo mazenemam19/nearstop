@@ -1,0 +1,89 @@
+@reference "../../app/globals.css";
+
+.wrap {
+  @apply absolute inset-0;
+}
+.map {
+  @apply absolute inset-0;
+}
+.map[data-pick='true'] :global(.maplibregl-canvas) {
+  cursor: crosshair;
+}
+.controls {
+  @apply absolute z-[5] flex flex-col gap-2;
+  right: 8px;
+  top: 34%;
+}
+.ctrl {
+  @apply inline-flex items-center justify-center rounded-xl border border-line bg-surface text-ink shadow-md;
+  width: 48px;
+  height: 48px;
+}
+.ctrl[aria-pressed='true'] {
+  @apply border-transparent bg-ink text-paper;
+}
+
+.pin {
+  @apply relative flex items-center justify-center rounded-full border-2 border-paper bg-ink font-extrabold text-paper shadow-lg;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+}
+.alight {
+  @apply rounded-lg;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.active {
+  background: var(--plate);
+  color: var(--plate-ink);
+  border-color: var(--ink);
+  z-index: 3;
+  scale: 1.18;
+}
+.moved {
+  outline: 2px dashed var(--accent);
+  outline-offset: 3px;
+}
+.arrow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 16px solid var(--accent);
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) translateY(-31px);
+  filter: drop-shadow(0 0 2px var(--paper));
+  pointer-events: none;
+}
+.dest {
+  @apply rounded-full border-4 border-white;
+  width: 30px;
+  height: 30px;
+  background: #e11d48;
+  box-shadow: 0 0 0 3px #e11d48, 0 2px 8px rgb(0 0 0 / 0.4);
+}
+.me {
+  @apply relative rounded-full border-[3px] border-white;
+  width: 22px;
+  height: 22px;
+  background: #2563eb;
+  box-shadow: 0 0 0 2px #2563eb, 0 2px 6px rgb(0 0 0 / 0.4);
+}
+.cone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 22px solid rgb(37 99 235 / 0.55);
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) translateY(-24px);
+  display: none;
+}
+.me[data-heading='yes'] .cone {
+  display: block;
+}

@@ -1,0 +1,66 @@
+@reference "../../app/globals.css";
+
+.panel {
+  @apply flex flex-col gap-3;
+}
+.actions {
+  @apply flex flex-wrap gap-2;
+}
+.home {
+  @apply flex flex-1 items-center gap-2 rounded-xl px-3 text-left text-plate-ink;
+  background: var(--plate);
+  min-height: 56px;
+}
+.home span {
+  @apply flex min-w-0 flex-col;
+}
+.home small {
+  @apply truncate;
+  font-size: 14px;
+}
+.pick {
+  @apply inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-raised px-3 font-bold;
+  min-height: 56px;
+}
+.pick[aria-pressed='true'] {
+  @apply border-transparent bg-ink text-paper;
+}
+.hint {
+  @apply rounded-xl bg-raised px-3 py-2 font-semibold;
+}
+.h {
+  @apply mt-2 text-sm font-extrabold tracking-wide text-muted uppercase;
+}
+.stops {
+  @apply flex flex-col gap-2;
+}
+.stop {
+  @apply flex w-full items-start gap-3 rounded-xl border border-line bg-surface p-3 text-left;
+  min-height: 64px;
+}
+.info {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+.nameRow {
+  @apply flex flex-wrap items-center gap-2;
+}
+.tag {
+  @apply rounded-md border border-line bg-raised px-1.5 text-sm font-bold text-muted;
+}
+.sub {
+  @apply text-muted;
+  font-size: 15px;
+}
+.lines {
+  @apply flex flex-wrap items-center gap-1.5;
+}
+.more {
+  @apply text-sm font-bold text-muted;
+}
+.empty {
+  @apply flex flex-col items-start gap-3 rounded-2xl bg-raised p-4 leading-snug;
+}
+.locate {
+  @apply inline-flex items-center gap-2 rounded-xl bg-accent px-4 font-bold text-accent-ink;
+  min-height: 48px;
+}

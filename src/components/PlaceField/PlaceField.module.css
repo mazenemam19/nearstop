@@ -1,0 +1,40 @@
+@reference "../../app/globals.css";
+
+.field {
+  @apply flex flex-col gap-1;
+}
+.label {
+  @apply text-sm font-extrabold tracking-wide text-muted uppercase;
+}
+.row {
+  @apply flex items-stretch gap-2;
+}
+.input {
+  @apply min-w-0 flex-1 rounded-xl border-2 border-line bg-surface px-3 font-bold text-ink;
+  min-height: 52px;
+  font-size: 18px;
+}
+.input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.me {
+  @apply inline-flex items-center justify-center rounded-xl bg-accent text-accent-ink;
+  width: 52px;
+}
+.list {
+  @apply flex flex-col overflow-hidden rounded-xl border border-line bg-surface;
+}
+.item {
+  @apply flex w-full items-center gap-2 border-b border-line px-3 text-left;
+  min-height: 52px;
+}
+.name {
+  @apply min-w-0 flex-1 truncate;
+}
+.meta {
+  @apply shrink-0 text-sm text-muted;
+}
+.note {
+  @apply px-3 py-2 text-sm text-muted;
+}

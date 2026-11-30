@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Design tokens. Station-sign look: strong ink on cool paper, one yellow "departure plate" colour for times.
+   Light and dark live in plain variables so a manual theme switch and the system setting share one definition. */
+:root {
+  color-scheme: light;
+  --paper: #f1f3f6;
+  --surface: #ffffff;
+  --raised: #e9ecf1;
+  --ink: #0f1318;
+  --muted: #465162;
+  --line: #ced4dd;
+  --plate: #ffd21f;
+  --plate-ink: #0f1318;
+  --accent: #1a56db;
+  --accent-ink: #ffffff;
+  --ok-bg: #d5f0e1;
+  --ok-ink: #075a31;
+  --bad-bg: #fde0dc;
+  --bad-ink: #98190f;
+  --grey-bg: #e5e8ed;
+  --grey-ink: #3a4350;
+  --warn-bg: #fff1c2;
+  --warn-ink: #5c4300;
+  --shadow: 0 -6px 24px rgb(15 19 24 / 0.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #0b0e13;
+    --surface: #151a22;
+    --raised: #1e2530;
+    --ink: #f1f4f9;
+    --muted: #a7b2c2;
+    --line: #2d3644;
+    --accent: #7fa8ff;
+    --accent-ink: #0b0e13;
+    --ok-bg: #123a27;
+    --ok-ink: #7fe0ab;
+    --bad-bg: #4a1b17;
+    --bad-ink: #ffa89f;
+    --grey-bg: #262d39;
+    --grey-ink: #c3ccd9;
+    --warn-bg: #4a3a0a;
+    --warn-ink: #ffe08a;
+    --shadow: 0 -6px 24px rgb(0 0 0 / 0.5);
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0b0e13;
+  --surface: #151a22;
+  --raised: #1e2530;
+  --ink: #f1f4f9;
+  --muted: #a7b2c2;
+  --line: #2d3644;
+  --accent: #7fa8ff;
+  --accent-ink: #0b0e13;
+  --ok-bg: #123a27;
+  --ok-ink: #7fe0ab;
+  --bad-bg: #4a1b17;
+  --bad-ink: #ffa89f;
+  --grey-bg: #262d39;
+  --grey-ink: #c3ccd9;
+  --warn-bg: #4a3a0a;
+  --warn-ink: #ffe08a;
+  --shadow: 0 -6px 24px rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --font-sans: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-plate: var(--plate);
+  --color-plate-ink: var(--plate-ink);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-ink: var(--ok-ink);
+  --color-bad-bg: var(--bad-bg);
+  --color-bad-ink: var(--bad-ink);
+  --color-grey-bg: var(--grey-bg);
+  --color-grey-ink: var(--grey-ink);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-ink: var(--warn-ink);
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  overscroll-behavior: none;
+}
+button,
+input {
+  font: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

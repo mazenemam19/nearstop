@@ -1,0 +1,54 @@
+@reference "../../app/globals.css";
+
+.panel {
+  @apply flex flex-col gap-3;
+}
+.back {
+  @apply inline-flex w-fit items-center gap-1 rounded-xl border border-line bg-raised pr-3 pl-2 font-bold;
+  min-height: 44px;
+}
+.h {
+  @apply mt-2 text-sm font-extrabold tracking-wide text-muted uppercase;
+}
+.lines {
+  @apply flex flex-col gap-3;
+}
+.line {
+  @apply flex flex-col gap-2 rounded-2xl border border-line bg-surface p-3;
+}
+.head {
+  @apply flex items-center gap-2;
+}
+.dir {
+  @apply min-w-0 flex-1 truncate text-lg;
+}
+.yes,
+.no {
+  @apply flex items-start gap-2 rounded-lg px-3 py-2 leading-snug font-semibold;
+  font-size: 15px;
+}
+.yes {
+  @apply bg-ok-bg text-ok-ink;
+}
+.no {
+  @apply bg-grey-bg text-grey-ink;
+}
+.times {
+  @apply flex flex-col gap-2;
+}
+.times li {
+  @apply flex flex-wrap items-center gap-2;
+}
+.time {
+  @apply rounded-lg bg-plate px-2 py-0.5 text-xl font-extrabold text-plate-ink;
+}
+.times small {
+  @apply text-sm font-bold text-muted uppercase;
+}
+.empty {
+  @apply rounded-2xl bg-raised p-4;
+}
+.skeleton {
+  @apply animate-pulse rounded-2xl bg-raised;
+  height: 160px;
+}

@@ -1,0 +1,29 @@
+@reference "../../app/globals.css";
+
+.app {
+  @apply fixed inset-0 overflow-hidden bg-paper;
+}
+.skip {
+  @apply absolute z-40 rounded-lg bg-ink px-3 py-2 font-bold text-paper;
+  left: 8px;
+  top: -80px;
+}
+.skip:focus {
+  top: 8px;
+}
+.loading {
+  @apply rounded-2xl bg-raised p-4 font-bold;
+}
+.center {
+  @apply fixed inset-0 flex flex-col items-center justify-center gap-4 bg-paper p-6 text-center;
+}
+.title {
+  @apply text-3xl font-extrabold;
+}
+.retry {
+  @apply rounded-xl bg-ink px-6 font-bold text-paper;
+  min-height: 48px;
+}
+.dev {
+  @apply max-w-sm rounded-xl bg-warn-bg px-3 py-2 text-sm font-semibold text-warn-ink;
+}

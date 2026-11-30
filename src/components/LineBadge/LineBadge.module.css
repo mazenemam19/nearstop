@@ -1,0 +1,17 @@
+@reference "../../app/globals.css";
+
+.badge {
+  @apply inline-flex shrink-0 items-center justify-center rounded-lg px-2 font-extrabold;
+  background: var(--badge-bg, #475569);
+  color: var(--badge-fg, #ffffff);
+  min-width: 34px;
+  height: 28px;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+.lg {
+  min-width: 44px;
+  height: 36px;
+  font-size: 19px;
+  border-radius: 10px;
+}

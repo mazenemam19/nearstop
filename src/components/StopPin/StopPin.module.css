@@ -1,0 +1,12 @@
+@reference "../../app/globals.css";
+
+.pin {
+  @apply inline-flex shrink-0 items-center justify-center rounded-full bg-ink font-extrabold text-paper;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+}
+.approx {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}

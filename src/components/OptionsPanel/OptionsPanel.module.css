@@ -1,0 +1,78 @@
+@reference "../../app/globals.css";
+
+.panel {
+  @apply flex flex-col gap-3;
+}
+.top {
+  @apply flex items-center gap-1;
+}
+.dest {
+  @apply flex min-w-0 flex-1 items-baseline gap-2 text-lg;
+}
+.dest b {
+  @apply truncate;
+}
+.to {
+  @apply text-sm font-extrabold tracking-wide text-muted uppercase;
+}
+.icon {
+  @apply inline-flex items-center justify-center rounded-xl;
+  width: 44px;
+  height: 44px;
+}
+.icon[aria-pressed='true'] {
+  @apply text-plate-ink;
+  background: var(--plate);
+}
+.change {
+  @apply rounded-xl border border-line bg-raised px-4 font-bold;
+  min-height: 44px;
+}
+.controls {
+  @apply flex flex-col gap-2;
+}
+.chips {
+  @apply flex flex-wrap gap-2;
+}
+.chip {
+  @apply flex-1 rounded-xl border border-line bg-surface px-3 font-bold;
+  min-height: 44px;
+  font-size: 15px;
+}
+.chip[aria-pressed='true'] {
+  @apply border-transparent bg-ink text-paper;
+}
+.retained {
+  @apply rounded-xl border border-warn-ink/40 bg-warn-bg px-3 py-2 font-semibold text-warn-ink;
+}
+.alerts {
+  @apply rounded-xl border border-warn-ink/40 bg-warn-bg px-3 text-warn-ink;
+}
+.alerts summary {
+  @apply flex items-center font-bold;
+  min-height: 44px;
+}
+.alerts ul {
+  @apply flex flex-col gap-2 pb-3;
+}
+.cards {
+  @apply flex flex-col gap-3;
+}
+.more {
+  @apply rounded-xl border border-line bg-raised font-bold;
+  min-height: 48px;
+}
+.empty {
+  @apply flex flex-col items-start gap-3 rounded-2xl bg-raised p-4 leading-snug;
+}
+.primary {
+  @apply inline-flex items-center gap-2 rounded-xl bg-accent px-4 font-bold text-accent-ink;
+  min-height: 48px;
+}
+.skeletons {
+  @apply flex flex-col gap-3;
+}
+.skeleton {
+  @apply animate-pulse rounded-2xl bg-raised;
+  height: 168px;
+}

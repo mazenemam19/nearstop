@@ -1,0 +1,55 @@
+@reference "../../app/globals.css";
+
+.guide {
+  @apply flex flex-col gap-2 rounded-2xl border border-line bg-raised p-3;
+}
+.name {
+  @apply flex flex-wrap items-center gap-2;
+}
+.stopName {
+  @apply text-lg;
+}
+.tag {
+  @apply rounded-md border border-line bg-surface px-2 text-sm font-bold text-muted;
+}
+.row {
+  @apply flex items-center gap-3;
+}
+.arrow {
+  @apply inline-flex shrink-0 items-center justify-center rounded-full bg-ink text-paper;
+  width: 64px;
+  height: 64px;
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.2s linear;
+}
+.hidden {
+  visibility: hidden;
+  width: 0;
+  margin-left: -12px;
+}
+.big {
+  @apply text-2xl leading-tight font-extrabold;
+}
+.small {
+  @apply text-muted;
+  font-size: 15px;
+}
+.locate {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 font-bold text-accent-ink;
+  min-height: 48px;
+}
+.travel {
+  @apply leading-snug;
+  font-size: 15px;
+}
+.note {
+  @apply rounded-lg bg-surface px-3 py-2 font-bold;
+}
+.warn {
+  @apply rounded-lg border border-warn-ink/40 bg-warn-bg px-3 py-2 font-semibold text-warn-ink;
+  font-size: 14px;
+}
+.walk {
+  @apply inline-flex items-center justify-center rounded-xl border border-line bg-surface px-4 font-bold text-accent underline;
+  min-height: 48px;
+}

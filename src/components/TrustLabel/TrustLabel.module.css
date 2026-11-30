@@ -1,0 +1,18 @@
+@reference "../../app/globals.css";
+
+.label {
+  @apply inline-flex items-center gap-1 rounded-full border px-2.5 font-bold;
+  min-height: 28px;
+  font-size: 14px;
+  line-height: 1.1;
+}
+.live {
+  @apply border-ok-ink/40 bg-ok-bg text-ok-ink;
+}
+.cancelled,
+.skipped {
+  @apply border-bad-ink/40 bg-bad-bg text-bad-ink;
+}
+.timetable {
+  @apply border-grey-ink/30 bg-grey-bg text-grey-ink;
+}

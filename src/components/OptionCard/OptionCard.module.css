@@ -1,0 +1,79 @@
+@reference "../../app/globals.css";
+
+.card {
+  @apply flex flex-col gap-2 rounded-2xl border border-line bg-surface p-3;
+}
+.head {
+  @apply flex items-center gap-2;
+}
+.dir {
+  @apply min-w-0 flex-1 truncate text-lg font-extrabold;
+}
+.alert {
+  @apply shrink-0 rounded-full bg-warn-bg px-2 py-0.5 text-sm font-bold text-warn-ink;
+}
+.main {
+  @apply flex w-full items-center gap-3 rounded-xl text-left;
+  min-height: 64px;
+}
+.plate {
+  @apply flex shrink-0 flex-col items-center justify-center rounded-xl bg-plate px-3 py-1.5 font-extrabold text-plate-ink;
+  min-width: 112px;
+}
+.time {
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+.day {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.status {
+  @apply flex flex-col items-start gap-1;
+}
+.planned {
+  @apply text-muted;
+  font-size: 14px;
+}
+.stopRow {
+  @apply flex w-full items-center gap-3 rounded-xl border border-line bg-raised px-3 text-left;
+  min-height: 56px;
+}
+.stopText {
+  @apply flex min-w-0 flex-1 flex-col;
+}
+.platform {
+  @apply ml-2 rounded-md border border-line bg-surface px-1.5 text-sm font-bold text-muted;
+}
+.sub {
+  @apply text-muted;
+  font-size: 15px;
+}
+.also {
+  @apply rounded-lg bg-raised px-3 py-2 leading-snug;
+  font-size: 15px;
+}
+.getoff {
+  @apply flex items-start gap-2 leading-snug;
+  font-size: 15px;
+}
+.next {
+  @apply flex flex-wrap gap-2;
+}
+.chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border px-3;
+  min-height: 44px;
+  font-size: 15px;
+}
+.live {
+  @apply border-ok-ink/40 bg-ok-bg text-ok-ink;
+}
+.cancelled,
+.skipped {
+  @apply border-bad-ink/40 bg-bad-bg text-bad-ink;
+}
+.timetable {
+  @apply border-grey-ink/30 bg-grey-bg text-grey-ink;
+}

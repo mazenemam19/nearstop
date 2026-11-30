@@ -1,0 +1,106 @@
+@reference "../../app/globals.css";
+
+.panel {
+  @apply flex flex-col gap-3;
+}
+.top {
+  @apply flex items-center gap-2;
+}
+.back {
+  @apply inline-flex shrink-0 items-center gap-1 rounded-xl border border-line bg-raised pr-3 pl-2 font-bold;
+  min-height: 44px;
+}
+.dir {
+  @apply min-w-0 flex-1 truncate text-lg font-extrabold;
+}
+.summary {
+  @apply flex items-center gap-3;
+}
+.plate {
+  @apply rounded-xl bg-plate px-3 py-1.5 font-extrabold text-plate-ink;
+  font-size: 34px;
+  line-height: 1;
+}
+.status {
+  @apply flex flex-col items-start gap-1;
+}
+.status small {
+  @apply text-muted;
+  font-size: 14px;
+}
+.h {
+  @apply mt-2 text-sm font-extrabold tracking-wide text-muted uppercase;
+}
+.hint {
+  @apply text-muted;
+  font-size: 15px;
+}
+.stops {
+  @apply flex flex-col;
+}
+.row {
+  @apply border-b border-line;
+}
+.before,
+.after {
+  @apply opacity-55;
+}
+.btn {
+  @apply flex w-full items-stretch gap-3 py-2 text-left;
+  min-height: 56px;
+}
+.time {
+  @apply flex w-16 shrink-0 flex-col items-end font-bold;
+}
+.time small {
+  @apply text-muted;
+  font-size: 12px;
+}
+.rail {
+  @apply relative shrink-0 self-stretch;
+  width: 14px;
+}
+.rail::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: -8px;
+  bottom: -8px;
+  width: 2px;
+  background: var(--line);
+}
+.rail::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 3px solid var(--muted);
+}
+.near .rail::after,
+.board .rail::after,
+.alight .rail::after {
+  border-color: var(--ink);
+  background: var(--plate);
+}
+.what {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+.nameRow {
+  @apply flex flex-wrap items-center gap-2;
+}
+.tag {
+  @apply rounded-md border border-line bg-raised px-1.5 text-sm font-bold text-muted;
+}
+.role {
+  @apply text-sm font-extrabold uppercase;
+}
+.nearTag {
+  @apply w-fit rounded-md bg-plate px-2 py-0.5 text-sm font-extrabold text-plate-ink;
+}
+.near {
+  @apply opacity-100;
+}
