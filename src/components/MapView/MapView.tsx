@@ -104,6 +104,20 @@ export default function MapView(p: MapViewProps) {
     x.me.el.dataset.heading = c.heading === null ? 'no' : 'yes';
   };
 
+  // "Centre on me": move now if a position is known, otherwise as soon as one arrives.
+  const wantCenter = useRef(false);
+  const centerOnMe = () => {
+    const x = st.current;
+    const me = latest.current.me;
+    if (!x?.ready || !me) {
+      wantCenter.current = true;
+      return;
+    }
+    wantCenter.current = false;
+    const ms = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500;
+    x.map.easeTo({ center: [me.lon, me.lat], zoom: Math.max(x.map.getZoom(), 16.5), duration: ms });
+  };
+
   fitRef.current = () => {
     const x = st.current;
     const f = latest.current.fit;
@@ -125,8 +139,9 @@ export default function MapView(p: MapViewProps) {
     (async () => {
       try {
         const mod = await import('maplibre-gl');
-        mod.setWorkerUrl(`/maplibre-gl-worker.mjs?v=${mod.getVersion()}`);
         const ml: Ml = (mod as unknown as { default?: Ml }).default ?? mod;
+        // The worker is served from /public (copied by scripts/copy-maplibre.mjs): the bundler's default location left the map blank on a phone.
+        ml.setWorkerUrl(`/maplibre-gl-worker.mjs?v=${ml.getVersion()}`);
         if (cancelled || !box.current) return;
         const dark = latest.current.dark;
         map = new ml.Map({ container: box.current, style: dark ? STYLE_DARK : STYLE_LIGHT, center: DEFAULT_CENTER, zoom: 12, attributionControl: { compact: true } });
@@ -138,6 +153,7 @@ export default function MapView(p: MapViewProps) {
           overlaysRef.current();
           meRef.current();
           fitRef.current();
+          if (wantCenter.current) centerOnMe();
         });
         map.on('click', (e) => {
           if (latest.current.pickMode) latest.current.onPick(e.lngLat.lat, e.lngLat.lng);
@@ -160,6 +176,9 @@ export default function MapView(p: MapViewProps) {
   useEffect(() => overlaysRef.current(), [p.stops, p.dest, p.radiusM, p.line, p.dark]);
   useEffect(() => meRef.current(), [p.me?.lat, p.me?.lon, p.me?.accuracy, p.heading]);
   useEffect(() => fitRef.current(), [p.fit?.key]);
+  useEffect(() => {
+    if (wantCenter.current && p.me) centerOnMe();
+  }, [p.me?.lat, p.me?.lon]);
 
   useEffect(() => {
     const x = st.current;
@@ -178,10 +197,18 @@ export default function MapView(p: MapViewProps) {
   }, [p.compassOn, p.heading]);
 
   return (
-    <div className={s.wrap}>
+    <div className={s.wrap} data-snap={p.snap}>
       <div ref={box} className={s.map} data-pick={String(p.pickMode)} role="application" aria-label="Map" />
       <div className={s.controls}>
-        <button type="button" className={s.ctrl} onClick={p.onLocate} aria-label="Centre the map on my location">
+        <button
+          type="button"
+          className={s.ctrl}
+          onClick={() => {
+            p.onLocate();
+            centerOnMe();
+          }}
+          aria-label="Centre the map on my location"
+        >
           <Icon name="locate" />
         </button>
         <button

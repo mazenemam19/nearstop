@@ -75,8 +75,10 @@ Needs Node 22.
 npm install
 npm run data:fixture     # demo network, no download. Shows a banner: not a real timetable
 npm run dev              # http://localhost:3000
-npm run check            # typecheck and 67 tests
+npm run check            # typecheck and 69 tests
 ```
+
+`npm install`, `dev` and `build` also copy MapLibre's worker files into `public/` (`scripts/copy-maplibre.mjs`, git-ignored), and `MapView` points MapLibre at them with `setWorkerUrl`. With the bundler's default worker location the map stayed blank on a real phone; this fixed it. The exact cause was not pinned down.
 
 Real data (needs the network, a few minutes, writes `public/data`):
 
@@ -104,7 +106,7 @@ It prints the feed size and age, cancelled trips, how many live trip ids exist i
 ## Deploy
 
 1. Create a Vercel project (Hobby is enough) and link it once with `npx vercel link`.
-2. In the GitHub repo add secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
+2. In the GitHub repo add the secrets `VERCEL_TOKEN` (Vercel, Account Settings, Tokens), `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (both in `.vercel/project.json` after the link). These three are required. If you run the Vercel CLI commands from your own machine, they must also be in `.env.local`.
 3. Do not connect Vercel's Git integration; `vercel.json` switches it off because the site needs the data built in the workflow.
 4. Run the workflow `nightly data and deploy` once by hand. It then runs every night at 02:17 UTC and on each push to `main`. If a feed has expired the build fails and the previous deployment stays up.
 5. Address search is off until you set `GEOCODER_USER_AGENT` (see the policy below).
@@ -112,7 +114,7 @@ It prints the feed size and age, cancelled trips, how many live trip ids exist i
 
 ## Configuration
 
-See `.env.example`. All values are optional.
+See `.env.example`. App settings are optional; the three Vercel values for deploying are not.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
@@ -125,7 +127,7 @@ See `.env.example`. All values are optional.
 
 ## Tests
 
-67 tests: CSV streaming, calendars and exceptions, the whole build on a synthetic network, the options engine (after-midnight trips, tomorrow, no-alight flags, nearest stop), the live decoder, trust labels and feed age, URL state, search, bearing and compass math, and the full UI flow in jsdom with the map mocked. The map itself, the compass and the service worker need a check on a real phone.
+69 tests: CSV streaming, calendars and exceptions, the whole build on a synthetic network, the options engine (after-midnight trips, tomorrow, no-alight flags, nearest stop), the live decoder, trust labels and feed age, URL state, search, bearing and compass math, and the full UI flow in jsdom with the map mocked. The map itself, the compass and the service worker need a check on a real phone.
 
 ## Credits and policies
 

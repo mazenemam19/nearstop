@@ -40,7 +40,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
-  if (url.pathname.startsWith('/_next/static/')) event.respondWith(cacheFirst(SHELL, req));
+  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/maplibre-gl-')) event.respondWith(cacheFirst(SHELL, req));
   else if (url.pathname.startsWith('/data/')) event.respondWith(networkFirst(DATA, req, req));
   else if (req.mode === 'navigate') event.respondWith(networkFirst(SHELL, req, new Request(url.origin + '/')));
 });

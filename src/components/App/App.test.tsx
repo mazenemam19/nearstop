@@ -11,8 +11,19 @@ import type { LiveRequest, LiveResponse, LiveTrip } from '@/types/api/live';
 import { berlinParts } from '@/utils/time';
 import App from './App';
 
-// The map needs WebGL, which jsdom does not have. Everything else is the real app.
-vi.mock('@/components/MapView/MapView', () => ({ default: () => null }));
+// The map needs WebGL, which jsdom does not have. The stand-in keeps its two buttons so their wiring can be tested.
+vi.mock('@/components/MapView/MapView', () => ({
+  default: (p: { onLocate: () => void; onToggleCompass: () => void }) => (
+    <div>
+      <button type="button" onClick={p.onLocate}>
+        map-locate
+      </button>
+      <button type="button" onClick={p.onToggleCompass}>
+        map-compass
+      </button>
+    </div>
+  ),
+}));
 
 let dir: string;
 const now = Math.floor(Date.now() / 1000);
@@ -104,5 +115,27 @@ describe('App', () => {
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByText('Ausfall')).toBeTruthy();
     expect(within(dialog).getByText(/Demo data/)).toBeTruthy();
+  });
+
+  it('asks the browser for a fresh position when the locate button is pressed', async () => {
+    const spy = vi.spyOn(navigator.geolocation, 'getCurrentPosition');
+    render(<App />);
+    await screen.findByText('Stops near you', undefined, { timeout: 8000 });
+    const before = spy.mock.calls.length;
+    fireEvent.click(screen.getByText('map-locate'));
+    expect(spy.mock.calls.length).toBe(before + 1);
+  });
+
+  it('switches the compass off with an explanation when the phone gives no reading, and keeps it on when it does', async () => {
+    render(<App />);
+    await screen.findByText('Stops near you', undefined, { timeout: 8000 });
+    fireEvent.click(screen.getByText('map-compass'));
+    expect(await screen.findByText(/No compass reading from this phone/, undefined, { timeout: 5000 })).toBeTruthy();
+
+    fireEvent.click(screen.getByText('map-compass'));
+    await new Promise((r) => setTimeout(r, 100));
+    window.dispatchEvent(Object.assign(new Event('deviceorientationabsolute'), { alpha: 0, beta: 90, gamma: 0, absolute: true }));
+    await new Promise((r) => setTimeout(r, 3000));
+    expect(screen.queryByText(/No compass reading/)).toBeNull();
   });
 });

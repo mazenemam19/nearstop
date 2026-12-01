@@ -8,9 +8,12 @@
     "node": ">=22"
   },
   "scripts": {
+    "copy-maplibre": "node scripts/copy-maplibre.mjs",
+    "postinstall": "npm run copy-maplibre",
+    "predev": "npm run copy-maplibre",
     "dev": "next dev",
-    "copy-maplibre": "mkdir -p public && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs public/",
-    "build": "npm run copy-maplibre && next build",
+    "prebuild": "npm run copy-maplibre",
+    "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",

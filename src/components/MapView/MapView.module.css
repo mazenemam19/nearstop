@@ -9,10 +9,17 @@
 .map[data-pick='true'] :global(.maplibregl-canvas) {
   cursor: crosshair;
 }
+/* The buttons ride just above the bottom sheet, so the sheet never covers them. */
 .controls {
   @apply absolute z-[5] flex flex-col gap-2;
   right: 8px;
-  top: 34%;
+  bottom: calc(52dvh + 12px + env(safe-area-inset-bottom, 0px));
+}
+.wrap[data-snap='peek'] .controls {
+  bottom: calc(148px + 12px + env(safe-area-inset-bottom, 0px));
+}
+.wrap[data-snap='full'] .controls {
+  display: none;
 }
 .ctrl {
   @apply inline-flex items-center justify-center rounded-xl border border-line bg-surface text-ink shadow-md;

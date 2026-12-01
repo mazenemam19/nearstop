@@ -66,6 +66,8 @@ export interface MapStop {
 
 export interface MapViewProps {
   dark: boolean;
+  /** Size of the bottom sheet, so the map buttons can sit above it. */
+  snap: Snap;
   me: GeoPos | null;
   heading: number | null;
   compassOn: boolean;

@@ -50,13 +50,28 @@ export default function App() {
   const [snap, setSnap] = useState<Snap>('half');
   const [compassOn, setCompassOn] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
+  const [compassNote, setCompassNote] = useState<string | null>(null);
 
   const geo = useGeolocation(overlay !== null);
   const me = geo.pos;
   const heading = useHeading(overlay !== null || compassOn);
+  const headingRef = useRef(heading);
+  headingRef.current = heading;
   const planner = usePlanner(handle, me, nowSec);
   const { run, to } = planner;
   const result = run.result;
+
+  // A compass button that does nothing is worse than none: if no reading arrives, switch it off and say why.
+  useEffect(() => {
+    if (!compassOn) return;
+    setCompassNote(null);
+    const t = setTimeout(() => {
+      if (headingRef.current !== null) return;
+      setCompassOn(false);
+      setCompassNote('No compass reading from this phone, so the map stays north-up. If you expect one, allow Motion sensors for this site in the browser settings.');
+    }, 2500);
+    return () => clearTimeout(t);
+  }, [compassOn]);
 
   // Ask for the position shortly after load; the browser shows its own prompt.
   const { locate } = geo;
@@ -228,6 +243,7 @@ export default function App() {
   if (run.error?.includes('updated')) notices.push({ id: 'version', tone: 'warn', text: 'The timetable was updated. Reload the page to continue.' });
   if (geo.status === 'denied') notices.push({ id: 'geo', tone: 'info', text: 'Location is off for this site. Pick a start stop, or allow location in the browser settings.' });
   if (mapError) notices.push({ id: 'map', tone: 'info', text: mapError });
+  if (compassNote) notices.push({ id: 'compass', tone: 'info', text: compassNote });
 
   if (data.status === 'error') {
     return (
@@ -330,6 +346,7 @@ export default function App() {
       </a>
       <MapView
         dark={dark}
+        snap={snap}
         me={me}
         heading={heading}
         compassOn={compassOn}

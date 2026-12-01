@@ -5,8 +5,8 @@ type OrientationEvent = DeviceOrientationEvent & { webkitCompassHeading?: number
 
 /** iOS only lets a page read the compass after a tap. Android needs no permission. Call this from a button handler. */
 export async function requestCompass(): Promise<boolean> {
-  const D = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<'granted' | 'denied'> };
-  if (typeof D.requestPermission !== 'function') return true;
+  const D = (typeof DeviceOrientationEvent === 'undefined' ? undefined : DeviceOrientationEvent) as unknown as { requestPermission?: () => Promise<'granted' | 'denied'> } | undefined;
+  if (!D || typeof D.requestPermission !== 'function') return true;
   try {
     return (await D.requestPermission()) === 'granted';
   } catch {
