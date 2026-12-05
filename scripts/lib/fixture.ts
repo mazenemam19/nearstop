@@ -72,7 +72,7 @@ const LINES: Line[] = [
   { route: 'R_30', dir: 0, headsign: 'Demo Süd', service: 'WE', shape: 'SH_30', stops: [['BUCK_N', 0], ['SPD', 4], ['ERN', 9], ['ST_1', 13], ['TF_1', 15], ['ES_1', 18]], first: 7 * 3600, last: 21 * 3600, everyMin: 20 },
   { route: 'R_30', dir: 0, headsign: 'Demo Süd', service: 'WD', shape: 'SH_30', stops: [['BUCK_N', 0], ['SPD', 4], ['ERN', 9], ['ST_1', 13], ['TF_1', 15], ['ES_1', 18]], first: 24 * 3600 + 600, last: 24 * 3600 + 600, everyMin: 60 },
   { route: 'R_30', dir: 1, headsign: 'Demo Nord', service: 'WD', stops: [['TF_2', 0], ['ST_2', 2], ['BUCK_S', 14]], first: 6 * 3600, last: 21 * 3600, everyMin: 15 },
-  { route: 'R_X5', dir: 0, headsign: 'Demo Süd Express', service: 'WD', stops: [['BUCK_N', 0], ['TF_1', 12]], first: 7 * 3600, last: 17 * 3600, everyMin: 600, noDropOff: ['TF_1'] },
+  { route: 'R_X5', dir: 0, headsign: 'Demo Süd Express', service: 'DAILY', stops: [['BUCK_N', 0], ['TF_1', 12]], first: 7 * 3600, last: 17 * 3600, everyMin: 600, noDropOff: ['TF_1'] },
   { route: 'R_30', dir: 0, headsign: 'Demo Süd', service: 'HOL', stops: [['BUCK_N', 0], ['SPD', 4], ['ERN', 9], ['ST_1', 13], ['TF_1', 15], ['ES_1', 18]], first: 12 * 3600 + 300, last: 12 * 3600 + 300, everyMin: 60 },
 ];
 
@@ -98,7 +98,7 @@ export function fixtureFiles(today: Ymd, opts: { feedEnd?: Ymd } = {}): Record<s
     'routes.txt': ROUTES,
     'trips.txt': trips.join('\n') + '\n',
     'stop_times.txt': times.join('\n') + '\n',
-    'calendar.txt': `service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\nWD,1,1,1,1,1,0,0,${start},${end}\nWE,0,0,0,0,0,1,1,${start},${end}\n`,
+    'calendar.txt': `service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\nWD,1,1,1,1,1,0,0,${start},${end}\nWE,0,0,0,0,0,1,1,${start},${end}\nDAILY,1,1,1,1,1,1,1,${start},${end}\n`,
     'calendar_dates.txt': `service_id,date,exception_type\nWD,${addDays(today, 2)},2\nHOL,${addDays(today, 3)},1\n`,
     'shapes.txt': SHAPES,
   };
